@@ -171,3 +171,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Env variables
+PAYMENT_PROVIDER=env('DJANGO_PAYMENT_PROVIDER', default="stripe")
+STRIPE_SECRET_KEY=env('STRIPE_SECRET_KEY')
+STRIPE_PUBLIC_KEY=env('STRIPE_PUBLIC_KEY')

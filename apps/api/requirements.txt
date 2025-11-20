@@ -7,3 +7,4 @@ drf-spectacular
 drf-standardized-errors
 gunicorn
 psycopg2-binary
+stripe

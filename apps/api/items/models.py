@@ -18,6 +18,11 @@ class Item(AbstractModel):
         verbose_name="Цена"
     )
 
+    currency = models.CharField(
+        max_length=10,
+        default="usd"
+    )
+
     def __str__(self):
         return f"{self.name} {self.price} руб. ({self.createdAt})"
     
