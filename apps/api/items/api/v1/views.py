@@ -1,29 +1,26 @@
-from rest_framework import mixins, status
 from rest_framework.viewsets import GenericViewSet
-from rest_framework.decorators import action
 from rest_framework.response import Response
+from django.shortcuts import render
 
 from items.models import Item
-from items.api.v1.serializers import ItemSerializer
 
-class ItemViewSet(
-    GenericViewSet,
-    mixins.RetrieveModelMixin
-):
+
+class ItemViewSet(GenericViewSet):
     queryset = Item.objects.all()
-    serializer_class = ItemSerializer
 
     def retrieve(self, request, *args, **kwargs):
         item = self.get_object()
         return render(
             request,
-            "item.html",
+            "items/item.html",
             {
                 "item": item,
                 "public_key": "-",
             }
         )
+    
 
-    @action(methods=["get"], detail=True)
-    def buy(self, request):
-        return Response("Buy succeeded", status=status.HTTP_200_OK)
+class BuyItemView(GenericViewSet):
+    def retrieve(self, request, *args, **kwargs):
+        # здесь будет Stripe-логика
+        return Response({"session_id": "TEST"})

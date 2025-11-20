@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{{ item.name }}</title>
+    <script src="https://js.stripe.com/v3/"></script>
+  </head>
+  <body>
+    <h1>{{ item.name }}</h1>
+    <p>{{ item.description }}</p>
+    <p>Price: {{ item.price }} {{ item.currency }}</p>
+
+    <button id="buy-btn">Buy</button>
+
+    <script>
+      const stripe = Stripe("{{ public_key }}");
+
+      document.getElementById("buy-btn").addEventListener("click", () => {
+        fetch(`/buy/{{ item.id }}/`)
+          .then((res) => res.json())
+          .then((data) =>
+            stripe.redirectToCheckout({
+              sessionId: data.session_id,
+            })
+          );
+      });
+    </script>
+  </body>
+</html>

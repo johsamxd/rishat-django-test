@@ -1,3 +1,15 @@
 from django.contrib import admin
 
-# Register your models here.
+from items.models import Item
+
+@admin.register(Item)
+class RateAdmin(admin.ModelAdmin):
+    model = Item
+    ordering = ["createdAt"]
+    list_display = [
+        "id",
+        "name",
+        "description",
+        "price",
+        "createdAt",
+    ]

@@ -13,12 +13,15 @@ class Item(AbstractModel):
         verbose_name="Описание"
     )
 
-    price = models.PositiveIntegerField(help_text="Цена в центах, как требует Stripe")
+    price = models.PositiveIntegerField(
+        help_text="Цена в центах, как требует Stripe",
+        verbose_name="Цена"
+    )
 
     def __str__(self):
-        return f"{self.name} {self.price} руб. ({self.created_at})"
+        return f"{self.name} {self.price} руб. ({self.createdAt})"
     
     class Meta:
         verbose_name = "Товар"
         verbose_name_plural = "Товары"
-        ordering = ['-created_at']
+        ordering = ['-createdAt']
