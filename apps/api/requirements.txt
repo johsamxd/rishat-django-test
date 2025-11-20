@@ -1,0 +1,9 @@
+django
+django-cors-headers
+django-environ
+django-filter
+djangorestframework
+drf-spectacular
+drf-standardized-errors
+gunicorn
+psycopg2-binary
