@@ -62,7 +62,8 @@ INSTALLED_APPS = [
     'drf_standardized_errors',
 
     # Apps
-    'items'
+    'items',
+    'orders'
 ]
 
 # CORS

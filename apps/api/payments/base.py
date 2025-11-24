@@ -1,10 +1,10 @@
 from abc import ABC, abstractmethod
-from items.models import Item
+from orders.models import Order
 
 class PaymentProvider(ABC):
 
     @abstractmethod
-    def create_checkout_session(self, item: Item, success_url: str, cancel_url: str) -> str:
+    def create_checkout_session(self, order: Order, success_url: str, cancel_url: str) -> str:
         """
         Возвращает session_id для перенаправления на форму оплаты.
         """
