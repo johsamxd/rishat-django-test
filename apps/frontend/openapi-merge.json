@@ -1,0 +1,11 @@
+{
+  "inputs": [
+    {
+      "inputFile": "./swagger/items.json"
+    },
+    {
+      "inputFile": "./swagger/orders.json"
+    }
+  ],
+  "output": "./swagger/_combined.json"
+}
