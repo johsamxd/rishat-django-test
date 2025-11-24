@@ -44,4 +44,4 @@ class StripePaymentProvider(PaymentProvider):
 
         session = stripe.checkout.Session.create(**session_args)
 
-        return session.id
+        return session.url

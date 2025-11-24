@@ -296,7 +296,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Order"
+                  "$ref": "#/components/schemas/OrderBuyResponse"
                 }
               }
             },
@@ -432,6 +432,15 @@
           }
         },
         "required": ["createdAt", "id", "items", "updatedAt"]
+      },
+      "OrderBuyResponse": {
+        "type": "object",
+        "properties": {
+          "session_url": {
+            "type": "string"
+          }
+        },
+        "required": ["session_url"]
       },
       "OrderRequest": {
         "type": "object",

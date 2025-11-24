@@ -12,7 +12,7 @@ All URIs are relative to *http://localhost*
 |[**ordersUpdate**](#ordersupdate) | **PUT** /api/v1/orders/{id}/ | |
 
 # **ordersBuyRetrieve**
-> Order ordersBuyRetrieve()
+> OrderBuyResponse ordersBuyRetrieve()
 
 
 ### Example
@@ -42,7 +42,7 @@ const { status, data } = await apiInstance.ordersBuyRetrieve(
 
 ### Return type
 
-**Order**
+**OrderBuyResponse**
 
 ### Authorization
 

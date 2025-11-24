@@ -24,6 +24,8 @@ import { BASE_PATH, COLLECTION_FORMATS, type RequestArgs, BaseAPI, RequiredError
 // @ts-ignore
 import type { Order } from '../models';
 // @ts-ignore
+import type { OrderBuyResponse } from '../models';
+// @ts-ignore
 import type { OrderRequest } from '../models';
 // @ts-ignore
 import type { PaginatedOrderList } from '../models';
@@ -265,7 +267,7 @@ export const OrdersApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async ordersBuyRetrieve(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Order>> {
+        async ordersBuyRetrieve(id: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OrderBuyResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.ordersBuyRetrieve(id, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['OrdersApi.ordersBuyRetrieve']?.[localVarOperationServerIndex]?.url;
@@ -349,7 +351,7 @@ export const OrdersApiFactory = function (configuration?: Configuration, basePat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        ordersBuyRetrieve(id: number, options?: RawAxiosRequestConfig): AxiosPromise<Order> {
+        ordersBuyRetrieve(id: number, options?: RawAxiosRequestConfig): AxiosPromise<OrderBuyResponse> {
             return localVarFp.ordersBuyRetrieve(id, options).then((request) => request(axios, basePath));
         },
         /**

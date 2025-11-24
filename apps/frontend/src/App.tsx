@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import AppRouter from "@/lib/router";
+import AppRouter from "@/components/router/router";
 import { ClientProvider } from "@/contexts/ClientContext";
+import CartProvider from "@/contexts/CartContext";
+import { Toaster } from "@/components/ui/sonner";
 
 function App() {
   return (
@@ -14,7 +16,10 @@ function App() {
       }
     >
       <ClientProvider>
-        <AppRouter />
+        <CartProvider>
+          <AppRouter />
+          <Toaster />
+        </CartProvider>
       </ClientProvider>
     </QueryClientProvider>
   );

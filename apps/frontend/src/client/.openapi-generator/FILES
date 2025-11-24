@@ -1,6 +1,5 @@
 .gitignore
 .npmignore
-.openapi-generator-ignore
 api.ts
 api/items-api.ts
 api/orders-api.ts
@@ -11,6 +10,7 @@ docs/CurrencyEnum.md
 docs/Item.md
 docs/ItemsApi.md
 docs/Order.md
+docs/OrderBuyResponse.md
 docs/OrderRequest.md
 docs/OrdersApi.md
 docs/PaginatedItemList.md
@@ -21,6 +21,7 @@ index.ts
 models/currency-enum.ts
 models/index.ts
 models/item.ts
+models/order-buy-response.ts
 models/order-request.ts
 models/order.ts
 models/paginated-item-list.ts
