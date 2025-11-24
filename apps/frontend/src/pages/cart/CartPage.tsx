@@ -46,7 +46,7 @@ export default function CartPage() {
         <div className="space-y-2.5">
           <p>Корзина пуста.</p>
           <Link to="/">
-            <Button>Перейти на главную</Button>
+            <Button variant={"link"}>Перейти на главную</Button>
           </Link>
         </div>
       )}

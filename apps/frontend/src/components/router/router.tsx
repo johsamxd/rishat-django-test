@@ -1,7 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router";
-import ItemsPage from "../../pages/items/ItemsPage";
 import Layout from "@/components/layout/Layout";
+import ItemsPage from "@/pages/items/ItemsPage";
 import CartPage from "@/pages/cart/CartPage";
+import CartSuccessPage from "@/pages/cart/success/CartSuccessPage";
+import CartCancelPage from "@/pages/cart/cancel/CartCancelPage";
 
 export default function AppRouter() {
   return (
@@ -11,6 +13,8 @@ export default function AppRouter() {
           <Route path="/" element={<ItemsPage />} />
           <Route path="/items/:itemId" element={<ItemsPage />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/cart/success" element={<CartSuccessPage />} />
+          <Route path="/cart/cancel" element={<CartCancelPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
