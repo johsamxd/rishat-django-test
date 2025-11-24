@@ -33,15 +33,20 @@ export default function ItemsDetailPage() {
 
       <div>
         {isInCart(data?.data?.id ?? 0) ? (
-          <Button
-            variant="destructive"
-            onClick={() => {
-              removeFromCart(data?.data?.id ?? 0),
-                toast.info("Товар с корзины удален!");
-            }}
-          >
-            Удалить
-          </Button>
+          <div className="space-x-2.5">
+            <Button
+              variant="destructive"
+              onClick={() => {
+                removeFromCart(data?.data?.id ?? 0),
+                  toast.info("Товар с корзины удален!");
+              }}
+            >
+              Удалить
+            </Button>
+            <Link to={"/cart"}>
+              <Button onClick={() => {}}>Перейти в корзину</Button>
+            </Link>
+          </div>
         ) : (
           <Button
             variant="ghost"
@@ -53,9 +58,6 @@ export default function ItemsDetailPage() {
             В корзину
           </Button>
         )}
-        <Link to={"/cart"}>
-          <Button onClick={() => {}}>Перейти в корзину</Button>
-        </Link>
       </div>
     </div>
   );

@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useCart } from "@/contexts/CartContext";
+import { priceFormatter } from "@/lib/utils";
 import { Link } from "react-router";
 import { toast } from "sonner";
 
@@ -20,7 +21,9 @@ export function ItemCard({ item }: { item: Item }) {
       <CardHeader>
         <CardTitle>{item.name}</CardTitle>
         <CardTitle>
-          {item.price + " " + item?.currency?.toLocaleUpperCase()}
+          {priceFormatter(item.price) +
+            " " +
+            item?.currency?.toLocaleUpperCase()}
         </CardTitle>
       </CardHeader>
       <CardContent>
