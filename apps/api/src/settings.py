@@ -174,7 +174,7 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
-STATIC_ROOT=os.path.join(BASE_DIR.resolve().parent, 'static')
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATIC_URL = 'static/'
 
 # Default primary key field type
@@ -186,6 +186,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 PAYMENT_PROVIDER=env('DJANGO_PAYMENT_PROVIDER', default="stripe")
 PAYMENT_SUCCESS_URL=env('PAYMENT_SUCCESS_URL')
 PAYMENT_CANCEL_URL=env('PAYMENT_CANCEL_URL')
+
 STRIPE_SECRET_KEY_USD=env('STRIPE_SECRET_KEY_USD')
 STRIPE_PUBLIC_KEY_USD=env('STRIPE_PUBLIC_KEY_USD')
 STRIPE_SECRET_KEY_EUR=env('STRIPE_SECRET_KEY_EUR')

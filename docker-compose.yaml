@@ -31,3 +31,29 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+
+  api:
+    build:
+      context: ./apps/api
+    volumes:
+      - static:/app/staticfiles
+    env_file:
+      - ./.env
+    networks:
+      - default
+    ports:
+      - "8000:8000"
+    depends_on:
+      - database
+
+  frontend:
+    build:
+      context: ./apps/frontend
+    volumes:
+      - static:/static
+    networks:
+      - default
+    ports:
+      - "80:80"
+    depends_on:
+      - api

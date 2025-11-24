@@ -83,7 +83,11 @@ export default function CartPage() {
             Итого: {total / 100} {cart[0]?.item?.currency?.toUpperCase()}
           </div>
 
-          <Button className="mr-3" onClick={handleBuy}>
+          <Button
+            className="mr-3"
+            onClick={handleBuy}
+            disabled={buyMutation.isPending}
+          >
             Оформить заказ
           </Button>
 
