@@ -7,8 +7,6 @@ from items.models import Item, Currency
 class Order(AbstractModel):
     items = models.ManyToManyField(
         Item,
-        null=True,
-        blank=True,
         related_name="orders",
         verbose_name="Товары"
     )
