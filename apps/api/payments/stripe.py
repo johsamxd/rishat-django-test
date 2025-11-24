@@ -2,7 +2,7 @@ import stripe
 
 from items.models import Item
 from .base import PaymentProvider
-from src.settings import STRIPE_SECRET_KEY, STRIPE_KEYS
+from src.settings import STRIPE_KEYS
 
 class StripePaymentProvider(PaymentProvider):
 

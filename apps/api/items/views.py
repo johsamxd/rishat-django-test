@@ -4,22 +4,25 @@ from django.shortcuts import render
 from django.urls import reverse
 
 from items.models import Item
+from items.serializers import ItemSerializer
 from payments.factory import get_payment_provider
 from src.settings import STRIPE_KEYS
 
 
 class ItemViewSet(GenericViewSet):
     queryset = Item.objects.all()
+    serializer_class = ItemSerializer
 
     def retrieve(self, request, *args, **kwargs):
         item = self.get_object()
+        serializer = ItemSerializer(item)
         public_key = STRIPE_KEYS[item.currency]["public"]
 
         return render(
             request,
             "items/item.html",
             {
-                "item": item,
+                "item": serializer.data,
                 "public_key": public_key,
             }
         )
