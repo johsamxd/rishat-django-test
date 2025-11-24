@@ -4,6 +4,7 @@ import useClients from "@/contexts/ClientContext";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Link } from "react-router";
+import { Input } from "@/components/ui/input";
 
 export default function CartPage() {
   const { cart, removeFromCart, total, clearCart } = useCart();
@@ -78,9 +79,21 @@ export default function CartPage() {
       ))}
 
       {cart.length > 0 && (
-        <div className="mt-4">
+        <div className="mt-4 space-y-5">
           <div className="text-lg font-semibold mb-3">
             Итого: {total / 100} {cart[0]?.item?.currency?.toUpperCase()}
+          </div>
+
+          <div>
+            <label>Промокод</label>
+            <Input />
+            <Button
+              className="mr-3"
+              onClick={handleBuy}
+              disabled={buyMutation.isPending}
+            >
+              Применить
+            </Button>
           </div>
 
           <Button

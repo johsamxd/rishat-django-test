@@ -34,7 +34,8 @@ class Item(AbstractModel):
     currency = models.CharField(
         max_length=10,
         choices=Currency.choices,
-        default=Currency.USD
+        default=Currency.USD,
+        verbose_name="Валюта"
     )
 
     def clean(self):

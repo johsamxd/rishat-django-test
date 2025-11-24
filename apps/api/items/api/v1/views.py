@@ -7,6 +7,7 @@ from django.urls import reverse
 from payments.factory import get_payment_provider
 from items.models import Item
 from items.api.v1.serializers import ItemSerializer
+from items.filters import ItemFilter
 
 
 class ItemViewSet(
@@ -16,6 +17,7 @@ class ItemViewSet(
 ):
     queryset = Item.objects.all()
     serializer_class = ItemSerializer
+    filterset_class= ItemFilter
 
 
 class BuyItemView(GenericViewSet):

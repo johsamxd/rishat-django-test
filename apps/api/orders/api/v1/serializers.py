@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from orders.models import Order
+from orders.models import Order, Discount, Tax
 
 
 class OrderSerializer(serializers.ModelSerializer):
@@ -9,5 +9,20 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = "__all__"
 
+
 class OrderBuyResponseSerializer(serializers.Serializer):
     session_url = serializers.CharField()
+
+
+class DiscountSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Discount
+        fields = "__all__"
+
+
+class TaxSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Tax
+        fields = "__all__"
