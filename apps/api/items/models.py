@@ -1,6 +1,12 @@
 from django.db import models
 from utils.models import AbstractModel
 
+class Currency(models.TextChoices):
+    USD = "usd", "USD"
+    EUR = "eur", "EUR"
+    RUB = "rub", "RUB"
+
+
 class Item(AbstractModel):
     name = models.CharField(
         max_length=100,
@@ -20,7 +26,8 @@ class Item(AbstractModel):
 
     currency = models.CharField(
         max_length=10,
-        default="usd"
+        choices=Currency.choices,
+        default=Currency.USD
     )
 
     def __str__(self):

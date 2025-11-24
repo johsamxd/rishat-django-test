@@ -11,5 +11,6 @@ class RateAdmin(admin.ModelAdmin):
         "name",
         "description",
         "price",
+        "currency",
         "createdAt",
     ]

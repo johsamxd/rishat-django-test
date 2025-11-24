@@ -5,7 +5,7 @@ from django.urls import reverse
 
 from items.models import Item
 from payments.factory import get_payment_provider
-from src.settings import STRIPE_PUBLIC_KEY
+from src.settings import STRIPE_KEYS
 
 
 class ItemViewSet(GenericViewSet):
@@ -13,12 +13,14 @@ class ItemViewSet(GenericViewSet):
 
     def retrieve(self, request, *args, **kwargs):
         item = self.get_object()
+        public_key = STRIPE_KEYS[item.currency]["public"]
+
         return render(
             request,
             "items/item.html",
             {
                 "item": item,
-                "public_key": STRIPE_PUBLIC_KEY,
+                "public_key": public_key,
             }
         )
     
