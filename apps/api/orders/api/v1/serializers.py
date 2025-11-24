@@ -20,6 +20,9 @@ class DiscountSerializer(serializers.ModelSerializer):
         model = Discount
         fields = "__all__"
 
+class DiscountCheckSerializer(serializers.Serializer):
+    code = serializers.CharField(required=True, help_text="Промокод")
+
 
 class TaxSerializer(serializers.ModelSerializer):
 

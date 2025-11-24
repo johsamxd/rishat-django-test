@@ -304,6 +304,174 @@
           }
         }
       }
+    },
+    "/api/v1/orders/discounts/": {
+      "get": {
+        "operationId": "orders_discounts_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": ["orders"],
+        "security": [{}],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedDiscountList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/orders/discounts/{id}/": {
+      "get": {
+        "operationId": "orders_discounts_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this Скидка.",
+            "required": true
+          }
+        ],
+        "tags": ["orders"],
+        "security": [{}],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Discount"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/orders/discounts/check/": {
+      "get": {
+        "operationId": "orders_discounts_check_retrieve",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "code",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Промокод",
+            "required": true
+          }
+        ],
+        "tags": ["orders"],
+        "security": [{}],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Discount"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/orders/taxes/": {
+      "get": {
+        "operationId": "orders_taxes_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "A page number within the paginated result set.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": ["orders"],
+        "security": [{}],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedTaxList"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/v1/orders/taxes/{id}/": {
+      "get": {
+        "operationId": "orders_taxes_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this Налог.",
+            "required": true
+          }
+        ],
+        "tags": ["orders"],
+        "security": [{}],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tax"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
     }
   },
   "components": {
@@ -390,6 +558,44 @@
           }
         }
       },
+      "Discount": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Дата создания"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Дата изменения"
+          },
+          "name": {
+            "type": "string",
+            "title": "Название",
+            "maxLength": 100
+          },
+          "percent_off": {
+            "type": "integer",
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Процент скидки (%)"
+          },
+          "stripe_coupon_id": {
+            "type": "string",
+            "readOnly": true,
+            "title": "ID купона"
+          }
+        },
+        "required": ["createdAt", "id", "name", "stripe_coupon_id", "updatedAt"]
+      },
       "Order": {
         "type": "object",
         "properties": {
@@ -410,7 +616,12 @@
             "title": "Дата изменения"
           },
           "currency": {
-            "$ref": "#/components/schemas/CurrencyEnum"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CurrencyEnum"
+              }
+            ],
+            "title": "Валюта"
           },
           "discount": {
             "type": "integer",
@@ -446,7 +657,12 @@
         "type": "object",
         "properties": {
           "currency": {
-            "$ref": "#/components/schemas/CurrencyEnum"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CurrencyEnum"
+              }
+            ],
+            "title": "Валюта"
           },
           "discount": {
             "type": "integer",
@@ -468,6 +684,34 @@
           }
         },
         "required": ["items"]
+      },
+      "PaginatedDiscountList": {
+        "type": "object",
+        "required": ["count", "results"],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Discount"
+            }
+          }
+        }
       },
       "PaginatedOrderList": {
         "type": "object",
@@ -497,11 +741,44 @@
           }
         }
       },
+      "PaginatedTaxList": {
+        "type": "object",
+        "required": ["count", "results"],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tax"
+            }
+          }
+        }
+      },
       "PatchedOrderRequest": {
         "type": "object",
         "properties": {
           "currency": {
-            "$ref": "#/components/schemas/CurrencyEnum"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CurrencyEnum"
+              }
+            ],
+            "title": "Валюта"
           },
           "discount": {
             "type": "integer",
@@ -522,6 +799,47 @@
             "title": "Товары"
           }
         }
+      },
+      "Tax": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Дата создания"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "title": "Дата изменения"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "title": "Процент налога (%)"
+          },
+          "stripe_tax_rate_id": {
+            "type": "string",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "name",
+          "stripe_tax_rate_id",
+          "updatedAt"
+        ]
       }
     }
   }

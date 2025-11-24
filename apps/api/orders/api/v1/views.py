@@ -1,12 +1,19 @@
+from rest_framework import status
 from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema, OpenApiParameter
 
 from payments.factory import get_payment_provider
 from orders.models import Order, Discount, Tax
-from orders.api.v1.serializers import OrderSerializer, OrderBuyResponseSerializer, DiscountSerializer, TaxSerializer
+from orders.api.v1.serializers import (
+    OrderSerializer,
+    OrderBuyResponseSerializer,
+    DiscountSerializer,
+    TaxSerializer,
+    DiscountCheckSerializer
+)
 from src.settings import PAYMENT_SUCCESS_URL, PAYMENT_CANCEL_URL
 
 class OrderViewSet(
@@ -43,6 +50,39 @@ class DiscountViewSet(
 ):
     queryset = Discount.objects.all()
     serializer_class = DiscountSerializer
+
+
+    @extend_schema(
+        request=DiscountCheckSerializer,
+        responses=DiscountSerializer,
+        parameters=[
+            OpenApiParameter(
+                name="code",
+                type=str,
+                location=OpenApiParameter.QUERY,
+                required=True,
+                description="Промокод"
+            )
+        ]
+    )
+    @action(detail=False, methods=["get"])
+    def check(self, request):
+        serializer = DiscountCheckSerializer(data=request.query_params)
+        serializer.is_valid(raise_exception=True)
+
+        code = serializer.validated_data["code"]
+
+        discount = Discount.objects.filter(
+            stripe_coupon_id__iexact=code
+        ).first()
+
+        if not discount:
+            return Response(
+                {"detail": "Invalid promo code"},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        return Response(self.serializer_class(discount).data)
 
 
 class TaxViewSet(

@@ -1,27 +1,33 @@
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import useClients from "@/contexts/ClientContext";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Link } from "react-router";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useEffect, useState } from "react";
+import type { Discount, OrderRequest, Tax } from "@/client";
 
 export default function CartPage() {
   const { cart, removeFromCart, total, clearCart } = useCart();
   const { ordersClient } = useClients();
+  const [tax, setTax] = useState<Tax | undefined>(undefined);
+  const [selectedTaxValue, setSelectedTaxValue] = useState<string>("");
+  const [discount, setDiscount] = useState<Discount | undefined>(undefined);
+  const [code, setCode] = useState<string>("");
 
-  const createOrderMutation = useMutation({
-    mutationFn: async () => {
-      const payload = {
-        items: cart.map((c) => c.item.id),
-        currency: cart[0]?.item.currency ?? "usd",
-      };
-      const res = await ordersClient.ordersCreate(payload);
-      return res.data;
-    },
+  const { data: taxes } = useQuery({
+    queryKey: ["taxes"],
+    queryFn: () => ordersClient.ordersTaxesList(undefined, undefined),
   });
 
-  const buyMutation = useMutation({
+  const { mutateAsync: createOrder, isPending: isCreateOrderPending } =
+    useMutation({
+      mutationFn: (payload: OrderRequest) => ordersClient.ordersCreate(payload),
+    });
+
+  const { mutateAsync: buy, isPending: isBuyPending } = useMutation({
     mutationFn: async (orderId: number) => {
       const res = await ordersClient.ordersBuyRetrieve(orderId);
       window.location.href = res.data.session_url;
@@ -34,13 +40,40 @@ export default function CartPage() {
     },
   });
 
+  const { mutateAsync: checkDiscountMutation, isPending: isCheckPending } =
+    useMutation({
+      mutationFn: (code: string) => {
+        return ordersClient.ordersDiscountsCheckRetrieve(code);
+      },
+      onSuccess: (res) => {
+        setDiscount(res.data);
+        toast.success(`Промокод применён: ${res.data.name}`);
+      },
+      onError: () => {
+        toast.error("Промокод недействителен");
+      },
+    });
+
   const handleBuy = async () => {
-    const order = await createOrderMutation.mutateAsync();
-    await buyMutation.mutateAsync(order.id);
+    const order = await createOrder({
+      items: cart.map((c) => c.item.id),
+      currency: cart[0]?.item.currency ?? "usd",
+      tax: tax?.id,
+      discount: discount?.id,
+    });
+    await buy(order.data.id);
   };
 
+  useEffect(() => {
+    if (taxes?.data?.results?.length ?? 0 > 0) {
+      const first = taxes?.data.results[0];
+      setTax(first);
+      setSelectedTaxValue(first?.name ?? "");
+    }
+  }, [taxes]);
+
   return (
-    <div className="max-w-2xl mx-auto py-10">
+    <div className="max-w-2xl mx-auto space-y-5">
       <h1 className="text-2xl font-bold mb-5">Корзина</h1>
 
       {cart.length === 0 && (
@@ -80,26 +113,53 @@ export default function CartPage() {
 
       {cart.length > 0 && (
         <div className="mt-4 space-y-5">
-          <div className="text-lg font-semibold mb-3">
-            Итого: {total / 100} {cart[0]?.item?.currency?.toUpperCase()}
-          </div>
+          <Tabs value={selectedTaxValue}>
+            <TabsList>
+              {taxes?.data.results.map((t) => (
+                <TabsTrigger
+                  key={t.id}
+                  value={t.name}
+                  onClick={() => {
+                    setSelectedTaxValue(t.name);
+                    setTax(t);
+                  }}
+                >
+                  {t.name}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
 
-          <div>
-            <label>Промокод</label>
-            <Input />
+          <div className="space-y-2.5">
+            <label>
+              Промокод{" "}
+              <span className="text-xs text-gray-500">
+                {discount && `(применен промокод ${discount.name})`}
+              </span>
+            </label>
+            <Input value={code} onChange={(e) => setCode(e.target.value)} />
             <Button
               className="mr-3"
-              onClick={handleBuy}
-              disabled={buyMutation.isPending}
+              onClick={() => checkDiscountMutation(code)}
+              disabled={isCheckPending}
             >
-              Применить
+              Применить промокод
             </Button>
+          </div>
+
+          <div className="text-lg font-semibold mb-3">
+            <p>
+              Итого: {total / 100} {cart[0]?.item?.currency?.toUpperCase()}{" "}
+            </p>
+            <p className="text-xs text-gray-500">
+              (цена указана без учета налогов и скидок)
+            </p>
           </div>
 
           <Button
             className="mr-3"
             onClick={handleBuy}
-            disabled={buyMutation.isPending}
+            disabled={isCreateOrderPending || isBuyPending}
           >
             Оформить заказ
           </Button>
