@@ -4,6 +4,7 @@ import ItemsPage from "@/pages/items/ItemsPage";
 import CartPage from "@/pages/cart/CartPage";
 import CartSuccessPage from "@/pages/cart/success/CartSuccessPage";
 import CartCancelPage from "@/pages/cart/cancel/CartCancelPage";
+import ItemsDetailPage from "@/pages/items/detail/ItemsDetailPage";
 
 export default function AppRouter() {
   return (
@@ -11,7 +12,7 @@ export default function AppRouter() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<ItemsPage />} />
-          <Route path="/items/:itemId" element={<ItemsPage />} />
+          <Route path="/item/:itemId" element={<ItemsDetailPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/cart/success" element={<CartSuccessPage />} />
           <Route path="/cart/cancel" element={<CartCancelPage />} />

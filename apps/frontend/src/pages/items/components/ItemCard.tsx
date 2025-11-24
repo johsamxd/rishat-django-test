@@ -9,10 +9,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useCart } from "@/contexts/CartContext";
+import { Link } from "react-router";
 import { toast } from "sonner";
 
 export function ItemCard({ item }: { item: Item }) {
-  const { addToCart, isInCart } = useCart();
+  const { addToCart, removeFromCart, isInCart } = useCart();
 
   return (
     <Card>
@@ -26,16 +27,28 @@ export function ItemCard({ item }: { item: Item }) {
         <CardDescription>{item.description}</CardDescription>
       </CardContent>
       <CardFooter className="flex justify-end gap-2.5">
-        <Button
-          variant="ghost"
-          onClick={() => {
-            addToCart(item), toast.info("Товар добавлен в корзину!");
-          }}
-          disabled={isInCart(item.id)}
-        >
-          В корзину
-        </Button>
-        <Button onClick={() => {}}>Перейти</Button>
+        {isInCart(item.id) ? (
+          <Button
+            variant="destructive"
+            onClick={() => {
+              removeFromCart(item.id), toast.info("Товар с корзины удален!");
+            }}
+          >
+            Удалить
+          </Button>
+        ) : (
+          <Button
+            variant="ghost"
+            onClick={() => {
+              addToCart(item), toast.info("Товар добавлен в корзину!");
+            }}
+          >
+            В корзину
+          </Button>
+        )}
+        <Link to={"/item/" + item.id}>
+          <Button onClick={() => {}}>Перейти</Button>
+        </Link>
       </CardFooter>
     </Card>
   );
