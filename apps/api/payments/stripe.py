@@ -9,7 +9,7 @@ class StripePaymentProvider(PaymentProvider):
     def __init__(self):
         stripe.api_key = STRIPE_SECRET_KEY
 
-    def create_checkout_session(self, item: Item) -> str:
+    def create_checkout_session(self, item: Item, success_url: str, cancel_url: str) -> str:
         session = stripe.checkout.Session.create(
             payment_method_types=["card"],
             mode="payment",
@@ -26,7 +26,7 @@ class StripePaymentProvider(PaymentProvider):
                     "quantity": 1,
                 },
             ],
-            success_url="https://example.com/success",
-            cancel_url="https://example.com/cancel",
+            success_url=success_url,
+            cancel_url=cancel_url,
         )
         return session.id
